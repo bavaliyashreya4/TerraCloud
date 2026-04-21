@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TerraCloud Analytics - A premium dashboard for calculating cloud costs and sustainability metrics.">
+    <title>TerraCloud Analytics</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Animated background blobs -->
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    <div class="bg-blob blob-3"></div>
+
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar glass">
+            <div class="brand">
+                <i class="fa-solid fa-leaf"></i>
+                <h2>TerraCloud</h2>
+            </div>
+            <nav class="nav-menu">
+                <button class="nav-btn active" data-target="tab-cost">
+                    <i class="fa-solid fa-server"></i> Cloud Cost
+                </button>
+                <button class="nav-btn" data-target="tab-carbon">
+                    <i class="fa-solid fa-microchip"></i> AI Carbon
+                </button>
+                <button class="nav-btn" data-target="tab-compare">
+                    <i class="fa-solid fa-scale-balanced"></i> Platforms
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <p>SE Project</p>
+                <p class="subtitle">v1.2.0 • Optimized</p>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="top-header">
+                <h1>Dashboard Overview</h1>
+                <div class="header-status">
+                    <span class="status-dot"></span> System Online
+                </div>
+            </header>
+
+            <!-- TAB 1: Cloud Cost Modeler -->
+            <section id="tab-cost" class="tab-content active">
+                <div class="grid-2col">
+                    <div class="card glass input-section">
+                        <h3><i class="fa-solid fa-sliders"></i> Infrastructure Parameters</h3>
+                        
+                        <div class="input-group">
+                            <label for="instances">Compute Instances <span class="val-display" id="instances-val">10</span></label>
+                            <input type="range" id="instances" min="1" max="100" value="10">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="hours">Monthly Uptime (Hours) <span class="val-display" id="hours-val">730.0</span></label>
+                            <input type="range" id="hours" min="1" max="730" step="0.1" value="730">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="storage">Storage Volume (GB) <span class="val-display" id="storage-val">500</span></label>
+                            <input type="range" id="storage" min="10" max="2000" step="10" value="500">
+                        </div>
+
+                         <div class="input-group">
+                            <label for="egress">Outbound Data Transfer (GB) <span class="val-display" id="egress-val">200</span></label>
+                            <input type="range" id="egress" min="0" max="1000" step="10" value="200">
+                        </div>
+                    </div>
+
+                    <div class="card glass results-section">
+                        <h3><i class="fa-solid fa-chart-pie"></i> Estimated Monthly Cost</h3>
+                        <div class="metric-big">
+                            <span class="currency">$</span><span id="total-cost">0.00</span>
+                        </div>
+                        
+                        <div class="cost-breakdown">
+                            <div class="breakdown-item">
+                                <span>Compute:</span> <span id="cost-compute">$0.00</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span>Storage:</span> <span id="cost-storage">$0.00</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span>Egress:</span> <span id="cost-egress">$0.00</span>
+                            </div>
+                        </div>
+
+                        <div class="info-box">
+                            <i class="fa-solid fa-circle-info"></i>
+                            <p>Assumes average rate of $0.05/hr per instance, $0.023/GB for storage, and $0.09/GB for egress (after 100GB free tier).</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: AI Token Carbon Calculator -->
+            <section id="tab-carbon" class="tab-content">
+                <div class="grid-2col">
+                    <div class="card glass input-section">
+                        <h3><i class="fa-solid fa-robot"></i> LLM Workload Model</h3>
+                        
+                        <div class="input-group">
+                            <label for="model-size">Model Complexity (Parameters)</label>
+                            <select id="model-size" class="custom-select">
+                                <option value="8">Small (8B - e.g. LLaMA 8B)</option>
+                                <option value="70" selected>Medium (70B - e.g. LLaMA 70B)</option>
+                                <option value="175">Large (175B - e.g. GPT-3 class)</option>
+                                <option value="1000">Massive (1T+ - Frontier Models)</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="tokens">Monthly Tokens processed (Millions) <span class="val-display" id="tokens-val">50</span></label>
+                            <input type="range" id="tokens" min="1" max="500" value="50">
+                        </div>
+                        
+                        <div class="input-group pt-4">
+                            <label>Compute Efficiency Toggle</label>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="green-energy">
+                                <span class="slider round"></span>
+                            </label>
+                            <span class="toggle-label">100% Renewable Energy Regions</span>
+                        </div>
+                    </div>
+
+                    <div class="card glass results-section">
+                        <h3><i class="fa-solid fa-bolt"></i> Energy & Carbon Footprint</h3>
+                        
+                        <div class="carbon-metrics">
+                            <div class="metric-box">
+                                <h4>Energy Consumed</h4>
+                                <div class="metric-value"><span id="energy-kwh">0</span> <span class="unit">kWh</span></div>
+                            </div>
+                            <div class="metric-box highlight">
+                                <h4>Carbon Footprint</h4>
+                                <div class="metric-value"><span id="carbon-gco2e">0</span> <span class="unit">kgCO₂e</span></div>
+                            </div>
+                        </div>
+
+                        <div class="optimization-sug">
+                            <h4><i class="fa-solid fa-wand-magic-sparkles"></i> Optimization Insight</h4>
+                            <p id="opt-insight">Routing 30% of standard tasks to a smaller 8B model could save you <strong id="opt-savings">0 kgCO₂e</strong> monthly.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: Cloud Comparison Matrix -->
+            <section id="tab-compare" class="tab-content">
+                <div class="card glass no-padding">
+                    <div class="card-header">
+                        <h3><i class="fa-solid fa-table"></i> Enterprise Ecosystem Comparison Overview</h3>
+                        <p>Evaluate Top Tier Cloud Platforms tailored for a 1M visits/mo architecture.</p>
+                    </div>
+                    <div class="table-container">
+                        <table class="compare-table">
+                            <thead>
+                                <tr>
+                                    <th>Provider</th>
+                                    <th>Compute Cost (Base)</th>
+                                    <th>Storage (per TB)</th>
+                                    <th>Egress (First TB)</th>
+                                    <th>Sustainability Focus</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>AWS</strong> (Amazon)</td>
+                                    <td>Medium</td>
+                                    <td>$23.00</td>
+                                    <td>Free (up to 100GB)</td>
+                                    <td>Water + Carbon by 2040</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Azure</strong> (Microsoft)</td>
+                                    <td>Medium-High</td>
+                                    <td>$20.80</td>
+                                    <td>Free (up to 100GB)</td>
+                                    <td>Carbon Negative by 2030</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>GCP</strong> (Google)</td>
+                                    <td>Medium</td>
+                                    <td>$20.00</td>
+                                    <td>Free (up to 200GB)</td>
+                                    <td>100% Renewable since 2017</td>
+                                </tr>
+                                <tr class="highlight-row">
+                                    <td><strong>TerraCloud</strong> (Optimal)</td>
+                                    <td>Dynamic Routing</td>
+                                    <td>$15.00</td>
+                                    <td>Free (up to 1TB)</td>
+                                    <td>Carbon Aware API Built-in</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

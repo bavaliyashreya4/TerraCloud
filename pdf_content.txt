@@ -1,0 +1,245 @@
+Cloud Cost and Sustainability Analysis of an 
+E-commerce Application  
+ 
+Part A: Cloud Infrastructure and Cost Analysis  
+1. Project Overview and Scenario  
+For this technical analysis, I have designed a cloud infrastructure budget 
+for a Scalable Web Application (such as a startup e -commerce platform or 
+a medium -scale blog). The goal is to establish a reliable, high -performance 
+environment using Amazon Web Ser vices (AWS). The selected region for 
+this deployment is US East (Ohio) [us -east-2], chosen for its optimal 
+balance between low service latency and cost -efficiency.  
+2. Technical Resource Breakdown  
+• Compute Resources: Amazon EC2  
+The "brain" of the application is hosted on Amazon Elastic Compute Cloud 
+(EC2).  
+• Instance Selected: t4g.large  
+• Specifications: 2 vCPUs and 8 GiB of Memory.  
+• Architecture: This instance utilizes AWS Graviton2 processors, which 
+are custom -built by AWS using 64 -bit Arm Neoverse cores.  
+• Justification: The t4g family offers burstable CPU performance. This 
+is ideal for web applications that experience occasional spikes in 
+traffic. By using Graviton2, the project benefits from up to 40% better 
+price-performance over traditional x86 -based ins tances, aligning 
+with the project's goal of economic and operational efficiency.  
+• Monthly Estimated Cost: $1.53 USD (as calculated via the AWS 
+Pricing Calculator).  
+ 
+
+• Storage Resources: Amazon S3  
+To handle the application's data —including high -resolution product 
+images, user -generated content, and system backups —Amazon Simple 
+Storage Service (S3) was selected.  
+• Tier: S3 Standard (General Purpose).  
+• Capacity: 200 GB.  
+• Justification: S3 Standard provides high durability (99.999999999%) 
+and high availability. For a web platform, it ensures that assets are 
+delivered quickly to users while remaining protected against 
+hardware failures.  
+• Monthly Estimated Cost: $4.60 USD.  
+ 
+• Data Transfer (Networking)  
+Networking costs represent the "delivery" of the application to the end -
+user.  
+• Service: AWS Data Transfer.  
+• Volume: 100 GB Outbound to the Internet.  
+• Justification: In modern cloud computing, "Data Transfer In" is 
+typically free. However, "Data Transfer Out" (egress) is a critical 
+variable cost. For this project, the estimate utilizes the AWS Free Tier, 
+which provides the first 100 GB of egress per mont h at no cost.  
+• Monthly Estimated Cost: $0.00 USD.  
+ 
+ 
+ 
+ 
+ 
+
+3. Financial Summary Table  
+The following table summarizes the 12 -month financial commitment for 
+the proposed infrastructure.  
+Service Item  Technical Detail  Monthly 
+Cost  12-Month 
+Total  
+Compute (EC2)  t4g.large (2 vCPU, 8GB 
+RAM)  $1.53  $18.36  
+Storage (S3)  200 GB Standard  $4.60  $55.20  
+Networking  100 GB Data Transfer Out  $0.00  $0.00  
+TOTAL 
+ESTIMATE   $6.13  $73.56  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+AWS Pricing Calculator Verification  
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+Part B: Sustainable Tokens for AI and Environmental Impact  
+1. The Environmental Cost of the AI Revolution  
+As cloud computing evolves, the industry has shifted its focus toward 
+"Sustainable Tokens." In AI, a token is the basic unit of text processed by a 
+Large Language Model (LLM) —approximately 0.75 words. While the cost of 
+a single token in dollars is negligible, the environmental cost in terms of 
+electricity and water consumption is significant.  
+The Energy -Intensive Nature of AI  
+Unlike traditional cloud computing tasks (like hosting a static website), AI 
+requires specialized hardware called GPUs (Graphics Processing Units) . 
+These chips run at extremely high temperatures and pull massive amounts 
+of power from the grid.  
+• Inference Costs:  In 2026, "Inference" (the act of an AI answering a 
+user query) accounts for the vast majority of AI's carbon footprint.  
+• Comparison:  A single generative AI query can consume as much 
+energy as leaving a 6W LED light bulb on for an hour. While this 
+seems small, when multiplied by billions of users, the impact is 
+equivalent to the energy output of several small power plants.  
+2. Quantitative Analysis of Energy Consumption  
+To meet the "Tables/Graphs" requirement of this project, we must look at 
+the specific energy demands of different AI modalities.  
+AI Task Type  Estimated Energy per 
+Request  Comparison to Traditional 
+Tasks  
+Simple Text 
+Query  0.003 kWh  10x more than a Google Search  
+Complex 
+Reasoning  0.015 kWh  50x more than a Google Search  
+
+AI Task Type  Estimated Energy per 
+Request  Comparison to Traditional 
+Tasks  
+Image 
+Generation  0.050 kWh  Equal to charging a smartphone 
+to 100%  
+Video 
+Generation  0.500+ kWh  Equal to running a dishwasher 
+for a full cycle  
+ 
+The Water Footprint  
+Beyond electricity, AI "tokens" have a hidden water cost. Data centers 
+require massive amounts of water for cooling the GPUs. Research indicates 
+that for every 10 to 50 tokens generated, an AI model "drinks" 
+approximately 500ml of water  to keep its systems from overheating.  
+ 
+3. Proposed Methods for Energy Reduction  
+To ensure cloud sustainability, the following three methods are proposed to 
+reduce the energy usage of AI tokens:  
+ Model Quantization  
+Quantization is the process of reducing the precision of an AI model's 
+numerical values (e.g., from 32 -bit to 8-bit).  
+• Impact: This reduces the memory footprint and power consumption 
+of the model by 2x to 4x with minimal loss in intelligence. It allows 
+large models to run on more energy -efficient hardware.  
+Knowledge Distillation  
+This strategy involves using a massive "Teacher" model to train a much 
+smaller, highly efficient "Student" model.  
+• Impact: The Student model can perform specific tasks (like 
+customer support or data entry) using 90% less energy  than the 
+
+original massive model while maintaining similar accuracy for that 
+specific task.  
+ 
+Token Optimization & Pruning  
+Token optimization involves training models to achieve the same result 
+using fewer words or "shorter thoughts." Additionally, Pruning removes 
+unnecessary neural connections within the model that do not contribute to 
+the final answer.  
+• Impact: Pruning can reduce the computational work required for 
+every query, leading to a direct reduction in the Watt -hours 
+consumed per user interaction.  
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+Part C: Comparison of Cloud Cost Software  
+1. The Role of Cloud Financial Management (FinOps)  
+Calculating costs (Part A) and measuring energy (Part B) is only half the 
+battle. In a professional environment, organizations use Cloud Cost 
+Management software to monitor these metrics in real -time. This practice, 
+known as FinOps, ensures that cloud spen ding aligns with business value 
+and sustainability goals.  
+ 
+2. Evaluation of Key Platforms  
+To fulfill the project requirement, I have evaluated three platforms similar to 
+those used by major e -commerce systems like Amazon or Shopify.  
+ 
+Comparative Analysis Table  
+Feature  AWS Cost 
+Explorer  Kubecost  CloudHealth (by 
+VMware)  
+Primary 
+Pricing  Free (Standard 
+usage)  Free Tier / 
+Subscription  Enterprise Tier  
+Scalability  High (Internal 
+AWS only)  Unlimited for 
+Containers  Global (Multi -
+cloud)  
+Performance  Real-time billing 
+data  Deep granular 
+resource data  Executive -level 
+reporting  
+Best For  Startups on AWS  AI/ML Engineering 
+teams  Multi-billion dollar 
+firms  
+ 
+ 
+ 
+ 
+
+3. Platform Deep Dive  
+AWS Cost Explorer  
+As demonstrated in the Part A calculations, AWS Cost Explorer is the 
+"source of truth" for AWS users.  
+• Performance: It provides 12 -month historical data and 12 -month 
+future forecasting.  
+• Sustainability: It includes a "Customer Carbon Footprint Tool" that 
+directly links the costs from Part A to the energy impact in Part B.  
+Kubecost  
+Since modern AI "Tokens" often run on Kubernetes clusters, Kubecost is 
+essential for efficiency.  
+• Scalability: It can track the cost of a single AI prompt across a cluster 
+of thousands of servers.  
+• Waste Reduction: It identifies "Zombie" nodes (servers running but 
+doing no work), which is the most effective way to reduce 
+unnecessary carbon emissions.  
+4. Real-Life Example: E -commerce During Peak Sales  
+Consider a major e -commerce platform during a high -traffic event like a 
+holiday sale.  
+• The Challenge: Thousands of users are generating AI -powered 
+product recommendations (consuming tokens) and uploading review 
+images (consuming storage).  
+• The Software Solution: Using CloudHealth, the company can set 
+"Cost Anomalies" alerts. If the Data Transfer cost calculated in Part A 
+suddenly spikes due to a bug, the software alerts the engineers 
+immediately, preventing both financial loss and environmen tal 
+waste.  
+ 
+ 
+
+5. Conclusion  
+This project illustrates the critical intersection of finance, technology, and 
+environmental science. By accurately calculating infrastructure costs in 
+Part A, understanding the energy -intensive nature of AI tokens in Part B, and 
+implementing management so ftware in Part C, businesses can move 
+toward a "Green Cloud" future. True sustainability in 2026 requires 
+balancing the power of AI with a commitment to efficient resource 
+management.  
+ 
+
